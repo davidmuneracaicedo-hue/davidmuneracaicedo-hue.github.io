@@ -1,0 +1,788 @@
+/* =========================================================
+   AgroLink · styles.css
+   - Mobile-first, optimizado para iPhone (390–430 px)
+   - Estética premium, tipografía Montserrat (cargada en HTML)
+   ========================================================= */
+
+
+/* ---------- Tokens / Theme ---------- */
+
+:root {
+    /* Color system */
+    --ink: #0e1a16;
+    --muted: #5f746c;
+    --bg: #eef4f2;
+    --pri: #1f7c63;
+    /* teal profundo */
+    --pri-700: #175f4c;
+    --acc: #63c9ba;
+    /* teal claro */
+    --acc-2: #92e0c2;
+    --ok: #26b17a;
+    --warn: #f7b14a;
+    --danger: #ef6262;
+    --glass: #ffffffcc;
+    --glass-strong: #ffffffe6;
+    --border: #0e1a1615;
+    --shadow-1: 0 12px 32px #0e1a160f, 0 2px 8px #0e1a160d;
+    --shadow-2: 0 20px 44px #0e1a1620, 0 6px 18px #0e1a1614;
+    --radius-lg: 18px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+    --safe-top: env(safe-area-inset-top);
+    --safe-bottom: env(safe-area-inset-bottom);
+}
+
+
+/* ---------- Base ---------- */
+
+* {
+    box-sizing: border-box
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0
+}
+
+body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+
+/* ---------- Background decorativo ---------- */
+
+.bg {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden
+}
+
+.orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(48px);
+    opacity: .65;
+    mix-blend-mode: multiply;
+    animation: float 18s ease-in-out infinite alternate;
+}
+
+.orb-a {
+    width: 560px;
+    height: 560px;
+    left: -140px;
+    top: -140px;
+    background: radial-gradient(closest-side, #bdf1e7, #88dfd1 60%, transparent)
+}
+
+.orb-b {
+    width: 520px;
+    height: 520px;
+    right: -160px;
+    top: -40px;
+    background: radial-gradient(closest-side, #b2e7cd, #84d7b5 60%, transparent);
+    animation-duration: 22s
+}
+
+.orb-c {
+    width: 520px;
+    height: 520px;
+    left: 20%;
+    bottom: -160px;
+    background: radial-gradient(closest-side, #c4edd8, #a2e0c4 60%, transparent);
+    animation-duration: 26s
+}
+
+@keyframes float {
+    to {
+        transform: translate3d(0, -18px, 0) scale(1.03)
+    }
+}
+
+
+/* ---------- Device frame ---------- */
+
+.device {
+    position: relative;
+    width: min(430px, 100%);
+    margin: 0 auto;
+    background: linear-gradient(180deg, #f7fbfa, #f0f6f4);
+    min-height: 100dvh;
+    padding-bottom: calc(12px + var(--safe-bottom));
+    box-shadow: var(--shadow-2);
+    border-left: 1px solid #ffffff80;
+    border-right: 1px solid #ffffff80;
+}
+
+
+/* ---------- Topbar ---------- */
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: calc(10px + var(--safe-top)) 14px 12px;
+    background: linear-gradient(180deg, var(--glass), rgba(255, 255, 255, .85));
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.logo {
+    height: 32px;
+    width: auto;
+    object-fit: contain
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: .2px
+}
+
+.brand-text small {
+    color: var(--muted);
+    font-weight: 600
+}
+
+.chips {
+    display: flex;
+    gap: 8px;
+    align-items: center
+}
+
+.chip {
+    appearance: none;
+    border: none;
+    border-radius: 999px;
+    padding: 8px 12px;
+    background: #fff;
+    color: var(--ink);
+    font-weight: 800;
+    box-shadow: var(--shadow-1);
+}
+
+.chip-live {
+    background: linear-gradient(135deg, var(--acc), var(--pri));
+    color: #fff
+}
+
+.chip-settings {
+    background: linear-gradient(180deg, #fff, #f5fbf9);
+    border: 1px solid var(--border);
+    cursor: pointer
+}
+
+
+/* ---------- Quick metrics ---------- */
+
+.quick {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    padding: 8px 12px 0;
+}
+
+.q-item {
+    background: var(--glass-strong);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 10px;
+    box-shadow: var(--shadow-1);
+}
+
+.q-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: .2px
+}
+
+.q-value {
+    font-weight: 800;
+    font-size: 18px
+}
+
+.q-value.ok {
+    color: var(--ok)
+}
+
+
+/* ---------- Card base ---------- */
+
+.card {
+    background: var(--glass-strong);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-1);
+    backdrop-filter: blur(6px);
+    margin: 12px;
+    overflow: hidden;
+}
+
+.card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 12px 8px;
+    background: linear-gradient(180deg, #ffffff, #f7fbf9);
+    border-bottom: 1px dashed var(--border);
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    gap: 10px
+}
+
+.badge {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 10px;
+    font-weight: 800;
+    color: #fff;
+    background: linear-gradient(135deg, var(--pri), var(--acc));
+    box-shadow: 0 6px 12px #1f7c6322;
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 18px;
+    letter-spacing: .2px
+}
+
+.block {
+    padding: 10px 12px
+}
+
+.block+.block {
+    border-top: 1px dashed var(--border)
+}
+
+.block h3 {
+    margin: 0 0 10px;
+    font-size: 12px;
+    letter-spacing: .5px;
+    color: var(--muted);
+    text-transform: uppercase
+}
+
+
+/* ---------- Status dot ---------- */
+
+.status-dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #cdd8d2;
+    box-shadow: 0 0 0 0 rgba(32, 176, 107, 0)
+}
+
+.status-dot.on {
+    background: var(--ok);
+    animation: breath 1.8s ease-in-out infinite;
+    box-shadow: 0 0 0 8px rgba(32, 176, 107, .18)
+}
+
+@keyframes breath {
+    0% {
+        filter: saturate(.9)
+    }
+    50% {
+        filter: saturate(1.2)
+    }
+    100% {
+        filter: saturate(.9)
+    }
+}
+
+
+/* ---------- Inputs ---------- */
+
+.lbl {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 8px 0 6px
+}
+
+input[type="time"],
+input[type="number"] {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    font-size: 14px;
+    outline: none;
+    background: #fff;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus {
+    border-color: var(--pri);
+    box-shadow: 0 0 0 3px #1f7c631a
+}
+
+
+/* ---------- Selector de modos (chips) ---------- */
+
+.chip-row {
+    position: relative;
+    display: inline-flex;
+    gap: 6px;
+    padding: 4px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: #fff;
+    overflow: hidden;
+}
+
+
+/* Píldoras (texto SIEMPRE por encima del highlight) */
+
+.chip-row .chip {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+    box-shadow: none;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.chip-row .chip.active {
+    color: #fff;
+}
+
+.chip-row .chip-hl {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    height: calc(100% - 8px);
+    width: 0;
+    border-radius: 999px;
+    z-index: 0;
+    background: linear-gradient(135deg, var(--acc), var(--pri));
+    box-shadow: 0 10px 20px #1f7c631f;
+    transition: transform .38s cubic-bezier(.2, .8, .2, 1), width .38s cubic-bezier(.2, .8, .2, 1);
+}
+
+
+/* ---------- Panels & grids ---------- */
+
+.panel {
+    padding-top: 8px
+}
+
+.grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    position: relative;
+    overflow: hidden;
+    appearance: none;
+    border: none;
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+    cursor: pointer;
+    user-select: none;
+    font-weight: 800;
+    letter-spacing: .2px;
+    color: #fff;
+    background: linear-gradient(180deg, var(--pri), var(--pri-700));
+    box-shadow: 0 12px 22px #1f7c631f, inset 0 -2px 0 #00000014;
+    transition: transform .05s, box-shadow .2s, filter .2s;
+}
+
+.btn:active {
+    transform: translateY(1px)
+}
+
+.btn-ok {
+    background: linear-gradient(180deg, #27b67a, #1d9b67)
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--pri);
+    border: 1px solid var(--pri)
+}
+
+.btn-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px dashed var(--acc)
+}
+
+.small {
+    padding: 8px 10px
+}
+
+.btn .rpl {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    background: #ffffff70;
+    animation: rpl .6s linear
+}
+
+@keyframes rpl {
+    to {
+        transform: scale(4);
+        opacity: 0
+    }
+}
+
+
+/* ---------- Gauges ---------- */
+
+.gauge {
+    display: flex;
+    align-items: center;
+    gap: 12px
+}
+
+.gauge-svg {
+    width: 70px;
+    height: 70px;
+    transform: rotate(-90deg)
+}
+
+.gauge-bg {
+    fill: none;
+    stroke: #e7efe9;
+    stroke-width: 12
+}
+
+.gauge-fg {
+    fill: none;
+    stroke: var(--pri);
+    stroke-linecap: round;
+    stroke-width: 12;
+    stroke-dasharray: 326;
+    stroke-dashoffset: 326;
+    transition: stroke-dashoffset .4s
+}
+
+.gauge-val {
+    font-weight: 800
+}
+
+
+/* ---------- Farm (SVG) ---------- */
+
+.farm .farm-wrap {
+    padding: 10px 12px 12px
+}
+
+.farm-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-md);
+    box-shadow: inset 0 0 0 1px var(--border);
+    background: linear-gradient(180deg, #f8fcfb, #f2f9f6)
+}
+
+.farm-svg .ground {
+    fill: url(#gaugeGrad);
+    opacity: .18
+}
+
+.farm-svg .plot-shape {
+    fill: #ffffff;
+    stroke: var(--border);
+    stroke-width: 1.5;
+    filter: drop-shadow(0 8px 18px rgba(31, 124, 99, .08));
+}
+
+.farm-svg .plot-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    fill: #1f4f43;
+}
+
+
+/* LEDs: rojo apagado, verde encendido con glow */
+
+.led {
+    fill: #ff6961;
+    stroke: #d6524f;
+    stroke-width: 1
+}
+
+.led.is-on {
+    fill: url(#gaugeGrad);
+    stroke: #1f7c63;
+    filter: url(#glow);
+    animation: ledPulse 1.2s ease-in-out infinite;
+}
+
+@keyframes ledPulse {
+    0% {
+        transform: scale(1)
+    }
+    50% {
+        transform: scale(1.06)
+    }
+    100% {
+        transform: scale(1)
+    }
+}
+
+.farm-hint {
+    margin: 0 12px 12px;
+    color: var(--muted);
+    font-size: 12px
+}
+
+
+/* ---------- Timeline ---------- */
+
+.timeline .tl {
+    list-style: none;
+    margin: 0;
+    padding: 0 12px 12px
+}
+
+.timeline .tl li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 10px 0;
+    border-top: 1px dashed var(--border);
+}
+
+.timeline .tl li:first-child {
+    border-top: none
+}
+
+.timeline .dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-top: 4px;
+    background: linear-gradient(135deg, var(--acc), var(--pri))
+}
+
+.timeline .txt {
+    font-size: 14px
+}
+
+.timeline .time {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 3px
+}
+
+
+/* ---------- Bottom sheet (Ajustes) ---------- */
+
+.sheet {
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%) translateY(110%);
+    bottom: 0;
+    width: min(430px, 100%);
+    z-index: 50;
+    background: var(--glass-strong);
+    border: 1px solid var(--border);
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+    box-shadow: var(--shadow-2);
+    padding: 14px 14px calc(14px + var(--safe-bottom));
+    transition: transform .42s cubic-bezier(.25, .9, .2, 1);
+}
+
+.sheet.show {
+    transform: translateX(-50%) translateY(0)
+}
+
+.sheet-handle {
+    width: 42px;
+    height: 5px;
+    border-radius: 999px;
+    background: #dbe7e3;
+    margin: 6px auto 10px
+}
+
+.sheet h3 {
+    margin: 6px 0 10px
+}
+
+.sheet .form .row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding: 6px 0
+}
+
+.sheet .form input[type="range"] {
+    width: 100%
+}
+
+
+/* ---------- Action overlay ---------- */
+
+.action-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: none;
+    place-items: center;
+    background: radial-gradient(60% 60% at 50% 40%, rgba(16, 35, 30, .32), rgba(16, 35, 30, .55));
+    color: #fff;
+    text-align: center;
+}
+
+.action-overlay.show {
+    display: grid;
+    animation: fadeIn .32s ease
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0
+    }
+    to {
+        opacity: 1
+    }
+}
+
+.action-anim {
+    position: relative;
+    width: 120px;
+    height: 120px
+}
+
+.pulse {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    border: 4px solid #88dfd1;
+    animation: pulse 1.8s ease-out infinite;
+    opacity: .7;
+}
+
+.pulse:nth-child(2) {
+    animation-delay: .3s
+}
+
+.pulse:nth-child(3) {
+    animation-delay: .6s
+}
+
+@keyframes pulse {
+    from {
+        transform: scale(.6);
+        opacity: .85
+    }
+    to {
+        transform: scale(1.25);
+        opacity: 0
+    }
+}
+
+.action-text {
+    margin-top: 12px
+}
+
+.action-text strong {
+    display: block;
+    font-size: 18px
+}
+
+.action-text span {
+    opacity: .9
+}
+
+
+/* ---------- Toast ---------- */
+
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(14px + var(--safe-bottom));
+    transform: translateX(-50%) translateY(12px);
+    background: linear-gradient(135deg, var(--pri), var(--acc));
+    color: #fff;
+    padding: 0;
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: 80;
+    box-shadow: var(--shadow-2);
+    opacity: 0;
+}
+
+.toast.show {
+    padding: 12px 16px;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+    transition: all .35s
+}
+
+
+/* ---------- Appear on scroll ---------- */
+
+[data-animate] {
+    opacity: 0;
+    transform: translateY(10px) scale(.99);
+    filter: saturate(.9)
+}
+
+[data-animate].vis {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: opacity .5s, transform .5s, filter .5s
+}
+
+
+/* ---------- Responsive helpers ---------- */
+
+@media (max-width:420px) {
+    .quick {
+        grid-template-columns: repeat(2, 1fr)
+    }
+}
+
+
+/* ---------- Accessibility: reduce motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .orb,
+    .gauge-fg,
+    .chip-row .chip-hl,
+    [data-animate],
+    .pulse,
+    .status-dot.on {
+        animation: none
+    }
+    [data-animate] {
+        opacity: 1;
+        transform: none
+    }
+}

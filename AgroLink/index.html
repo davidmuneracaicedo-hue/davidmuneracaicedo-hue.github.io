@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f4f43" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>AgroLink · Demo Premium</title>
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Estilos y JS (externos) -->
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+    <!-- Fondo decorativo -->
+    <div class="bg" aria-hidden="true">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+        <div class="orb orb-c"></div>
+    </div>
+
+    <!-- “Marco” móvil (optimizado iPhone 14/15/Pro/Max) -->
+    <div class="device">
+        <!-- Topbar -->
+        <header class="topbar" data-animate>
+            <div class="brand">
+                <img src="logo.png" alt="AgroLink" class="logo" />
+                <div class="brand-text">
+                    <h1>AgroLink</h1>
+                    <small>Simulación de gestión inteligente</small>
+                </div>
+            </div>
+            <div class="chips">
+                <span class="chip chip-live" id="chipLive">DEMO</span>
+                <button class="chip chip-settings" id="btnSettings" aria-label="Abrir ajustes">⚙︎</button>
+            </div>
+        </header>
+
+        <!-- Métricas rápidas -->
+        <section class="quick" data-animate>
+            <div class="q-item">
+                <div class="q-label">Temp. galpón</div>
+                <div class="q-value" id="m-temp-galpon">-- °C</div>
+            </div>
+            <div class="q-item">
+                <div class="q-label">Temp. riego</div>
+                <div class="q-value" id="m-temp-riego">-- °C</div>
+            </div>
+            <div class="q-item">
+                <div class="q-label">Ciclos</div>
+                <div class="q-value" id="m-ciclos">0</div>
+            </div>
+            <div class="q-item">
+                <div class="q-label">Estado</div>
+                <div class="q-value ok" id="m-estado">OK</div>
+            </div>
+        </section>
+
+        <!-- Mapa de la granja (SVG con imágenes y LEDs) -->
+        <section class="card farm" id="farm" data-animate aria-label="Mapa de la granja">
+            <header class="card-head">
+                <div class="title">
+                    <span class="badge">Mapa</span>
+                    <h2>Granja</h2>
+                </div>
+            </header>
+
+            <div class="farm-wrap">
+                <svg class="farm-svg" viewBox="0 0 800 480" role="img" aria-label="Plano de granja">
+          <defs>
+            <linearGradient id="gaugeGrad" x1="0" x2="1">
+              <stop offset="0%" stop-color="#66d0c1"/>
+              <stop offset="100%" stop-color="#1f7c63"/>
+            </linearGradient>
+            <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+              <feGaussianBlur stdDeviation="8" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+          </defs>
+
+          <rect x="0" y="0" width="800" height="480" class="ground"></rect>
+
+          <!-- Vacas -->
+          <g class="plot" id="plot-vacas">
+            <rect x="26" y="24" width="300" height="180" rx="14" class="plot-shape"/>
+            <text x="176" y="44" class="plot-title" text-anchor="middle">Vacas</text>
+            <image href="vaca.png" x="110" y="80" width="130" height="80" opacity="0.9" />
+            <circle cx="70" cy="66" r="10" class="led" data-zone="vacas:feed"></circle>
+            <circle cx="110" cy="66" r="10" class="led" data-zone="vacas:water"></circle>
+          </g>
+
+          <!-- Galpón (Aves) -->
+          <g class="plot" id="plot-galpon">
+            <rect x="346" y="24" width="428" height="216" rx="14" class="plot-shape"/>
+            <text x="560" y="44" class="plot-title" text-anchor="middle">Galpón (Aves)</text>
+            <image href="gallina.png" x="520" y="86" width="110" height="90" opacity="0.9" />
+            <circle cx="392" cy="66" r="10" class="led" data-zone="galpon:feed"></circle>
+            <circle cx="432" cy="66" r="10" class="led" data-zone="galpon:water"></circle>
+            <circle cx="472" cy="66" r="10" class="led" data-zone="galpon:fan"></circle>
+          </g>
+
+          <!-- Cerdos -->
+          <g class="plot" id="plot-cerdos">
+            <rect x="26" y="256" width="300" height="200" rx="14" class="plot-shape"/>
+            <text x="176" y="276" class="plot-title" text-anchor="middle">Cerdos</text>
+            <image href="cerdo.png" x="115" y="318" width="120" height="74" opacity="0.9" />
+            <circle cx="70" cy="308" r="10" class="led" data-zone="cerdos:feed"></circle>
+            <circle cx="110" cy="308" r="10" class="led" data-zone="cerdos:water"></circle>
+          </g>
+
+          <!-- Riego -->
+          <g class="plot" id="plot-riego">
+            <rect x="346" y="260" width="428" height="196" rx="14" class="plot-shape"/>
+            <text x="560" y="280" class="plot-title" text-anchor="middle">Riego</text>
+            <image href="riego.png" x="472" y="316" width="170" height="95" opacity="0.95" />
+            <circle cx="392" cy="308" r="10" class="led" data-zone="riego:main"></circle>
+          </g>
+        </svg>
+            </div>
+            <p class="farm-hint">Las luces (rojo = apagado, verde = encendido) indican la zona activa en la simulación.</p>
+        </section>
+
+        <!-- Controles -->
+        <main class="content">
+            <!-- VACAS -->
+            <section class="card" id="sec-vacas" data-animate>
+                <header class="card-head">
+                    <div class="title"><span class="badge">01</span>
+                        <h2>Vacas</h2>
+                    </div>
+                    <div class="status-dot" data-device="vacas"></div>
+                </header>
+
+                <div class="block">
+                    <h3>Alimento</h3>
+                    <div class="chip-row" data-group="vacas-feed-mode">
+                        <div class="chip-hl" aria-hidden="true"></div>
+                        <button class="chip" data-value="manual">Manual</button>
+                        <button class="chip" data-value="schedule">Horario</button>
+                    </div>
+                    <div class="panel" id="vacas-feed-manual">
+                        <div class="grid-2">
+                            <button class="btn btn-ok" data-action="vacas:feed:on" data-affects="vacas:feed">Dar alimento</button>
+                            <button class="btn btn-ghost" data-action="vacas:feed:stop" data-affects="vacas:feed">Detener</button>
+                        </div>
+                    </div>
+                    <div class="panel" id="vacas-feed-schedule" hidden>
+                        <label class="lbl">Hora (HH:MM)</label>
+                        <input type="time" id="vacas-feed-time">
+                        <label class="lbl">Cantidad (kg)</label>
+                        <input type="number" id="vacas-feed-qty" min="0" step="0.1" placeholder="2.0">
+                    </div>
+                </div>
+
+                <div class="block">
+                    <h3>Agua</h3>
+                    <div class="chip-row" data-group="vacas-water-mode">
+                        <div class="chip-hl" aria-hidden="true"></div>
+                        <button class="chip" data-value="manual">Manual</button>
+                        <button class="chip" data-value="schedule">Horario</button>
+                    </div>
+                    <div class="panel" id="vacas-water-manual">
+                        <div class="grid-2">
+                            <button class="btn btn-ok" data-action="vacas:water:on" data-affects="vacas:water">Abrir agua</button>
+                            <button class="btn btn-ghost" data-action="vacas:water:off" data-affects="vacas:water">Cerrar agua</button>
+                        </div>
+                    </div>
+                    <div class="panel" id="vacas-water-schedule" hidden>
+                        <label class="lbl">Hora (HH:MM)</label>
+                        <input type="time" id="vacas-water-time">
+                        <label class="lbl">Duración (min)</label>
+                        <input type="number" id="vacas-water-min" min="1" step="1" placeholder="5">
+                    </div>
+                </div>
+            </section>
+
+            <!-- CERDOS -->
+            <section class="card" id="sec-cerdos" data-animate>
+                <header class="card-head">
+                    <div class="title"><span class="badge">02</span>
+                        <h2>Cerdos</h2>
+                    </div>
+                    <div class="status-dot" data-device="cerdos"></div>
+                </header>
+
+                <div class="block">
+                    <h3>Alimento</h3>
+                    <div class="chip-row" data-group="cerdos-feed-mode">
+                        <div class="chip-hl" aria-hidden="true"></div>
+                        <button class="chip" data-value="manual">Manual</button>
+                        <button class="chip" data-value="schedule">Horario</button>
+                    </div>
+                    <div class="panel" id="cerdos-feed-manual">
+                        <div class="grid-2">
+                            <button class="btn btn-ok" data-action="cerdos:feed:on" data-affects="cerdos:feed">Dar alimento</button>
+                            <button class="btn btn-ghost" data-action="cerdos:feed:stop" data-affects="cerdos:feed">Detener</button>
+                        </div>
+                    </div>
+                    <div class="panel" id="cerdos-feed-schedule" hidden>
+                        <label class="lbl">Hora (HH:MM)</label>
+                        <input type="time" id="cerdos-feed-time">
+                        <label class="lbl">Cantidad (kg)</label>
+                        <input type="number" id="cerdos-feed-qty" min="0" step="0.1" placeholder="1.5">
+                    </div>
+                </div>
+
+                <div class="block">
+                    <h3>Agua</h3>
+                    <div class="chip-row" data-group="cerdos-water-mode">
+                        <div class="chip-hl" aria-hidden="true"></div>
+                        <button class="chip" data-value="manual">Manual</button>
+                        <button class="chip" data-value="schedule">Horario</button>
+                    </div>
+                    <div class="panel" id="cerdos-water-manual">
+                        <div class="grid-2">
+                            <button class="btn btn-ok" data-action="cerdos:water:on" data-affects="cerdos:water">Abrir agua</button>
+                            <button class="btn btn-ghost" data-action="cerdos:water:off" data-affects="cerdos:water">Cerrar agua</button>
+                        </div>
+                    </div>
+                    <div class="panel" id="cerdos-water-schedule" hidden>
+                        <label class="lbl">Hora (HH:MM)</label>
+                        <input type="time" id="cerdos-water-time">
+                        <label class="lbl">Duración (min)</label>
+                        <input type="number" id="cerdos-water-min" min="1" step="1" placeholder="5">
+                    </div>
+                </div>
+            </section>
+
+            <!-- GALPÓN (AVES) -->
+            <section class="card" id="sec-galpon" data-animate>
+                <header class="card-head">
+                    <div class="title"><span class="badge">03</span>
+                        <h2>Galpón (Aves)</h2>
+                    </div>
+                    <div class="status-dot" data-device="galpon"></div>
+                </header>
+
+                <div class="block">
+                    <h3>Alimento</h3>
+                    <div class="chip-row" data-group="galpon-feed-mode">
+                        <div class="chip-hl" aria-hidden="true"></div>
+                        <button class="chip" data-value="manual">Manual</button>
+                        <button class="chip" data-value="schedule">Horario</button>
+                    </div>
+                    <div class="panel" id="galpon-feed-manual">
+                        <div class="grid-2">
+                            <button class="btn btn-ok" data-action="galpon:feed:on" data-affects="galpon:feed">Dar alimento</button>
+                            <button class="btn btn-ghost" data-action="galpon:feed:stop" data-affects="galpon:feed">Detener</button>
+                        </div>
+                    </div>
+                    <div class="panel" id="galpon-feed-schedule" hidden>
+                        <label class="lbl">Hora (HH:MM)</label>
+                        <input type="time" id="galpon-feed-time">
+                        <label class="lbl">Cantidad (kg)</label>
+                        <input type="number" id="galpon-feed-qty" min="0" step="0.1" placeholder="0.8">
+                    </div>
+                </div>
+
+                <div class="block">
+                    <h3>Agua</h3>
+                    <div class="chip-row" data-group="galpon-water-mode">
+                        <div class="chip-hl" aria-hidden="true"></div>
+                        <button class="chip" data-value="manual">Manual</button>
+                        <button class="chip" data-value="schedule">Horario</button>
+                    </div>
+                    <div class="panel" id="galpon-water-manual">
+                        <div class="grid-2">
+                            <button class="btn btn-ok" data-action="galpon:water:on" data-affects="galpon:water">Abrir agua</button>
+                            <button class="btn btn-ghost" data-action="galpon:water:off" data-affects="galpon:water">Cerrar agua</button>
+                        </div>
+                    </div>
+                    <div class="panel" id="galpon-water-schedule" hidden>
+                        <label class="lbl">Hora (HH:MM)</label>
+                        <input type="time" id="galpon-water-time">
+                        <label class="lbl">Duración (min)</label>
+                        <input type="number" id="galpon-water-min" min="1" step="1" placeholder="4">
+                    </div>
+                </div>
+
+                <div class="block">
+                    <h3>Ventilador</h3>
+                    <div class="chip-row" data-group="galpon-fan-mode">
+                        <div class="chip-hl" aria-hidden="true"></div>
+                        <button class="chip" data-value="manual">Manual</button>
+                        <button class="chip" data-value="schedule">Horario</button>
+                        <button class="chip" data-value="temp">Por temperatura</button>
+                    </div>
+
+                    <div class="panel" id="galpon-fan-manual">
+                        <div class="grid-2">
+                            <button class="btn btn-ok" data-action="galpon:fan:on" data-affects="galpon:fan">Encender</button>
+                            <button class="btn btn-ghost" data-action="galpon:fan:off" data-affects="galpon:fan">Apagar</button>
+                        </div>
+                    </div>
+
+                    <div class="panel" id="galpon-fan-schedule" hidden>
+                        <label class="lbl">Hora ON</label>
+                        <input type="time" id="galpon-fan-on">
+                        <label class="lbl">Hora OFF</label>
+                        <input type="time" id="galpon-fan-off">
+                    </div>
+
+                    <div class="panel" id="galpon-fan-temp" hidden>
+                        <div class="gauge">
+                            <svg viewBox="0 0 120 120" class="gauge-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gaugeGrad2" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#66d0c1"/>
+                    <stop offset="100%" stop-color="#1f7c63"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="52" class="gauge-bg"></circle>
+                <circle cx="60" cy="60" r="52" class="gauge-fg" id="gauge-fan" stroke="url(#gaugeGrad2)"></circle>
+              </svg>
+                            <div class="gauge-val"><span id="galpon-fan-temp-sim">—</span></div>
+                        </div>
+                        <div class="grid-2">
+                            <div><label class="lbl">Umbral (°C)</label><input type="number" id="galpon-fan-th" min="10" max="60" step="0.5" placeholder="30"></div>
+                            <div><label class="lbl">Histeresis (°C)</label><input type="number" id="galpon-fan-hys" min="0" max="10" step="0.5" placeholder="2"></div>
+                        </div>
+                        <button class="btn btn-outline" id="btn-sim-fan-temp">+1 °C</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIEGO -->
+            <section class="card" id="sec-riego" data-animate>
+                <header class="card-head">
+                    <div class="title"><span class="badge">04</span>
+                        <h2>Riego</h2>
+                    </div>
+                    <div class="status-dot" data-device="riego"></div>
+                </header>
+
+                <div class="block">
+                    <div class="chip-row" data-group="riego-mode">
+                        <div class="chip-hl" aria-hidden="true"></div>
+                        <button class="chip" data-value="manual">Manual</button>
+                        <button class="chip" data-value="schedule">Horario</button>
+                        <button class="chip" data-value="temp">Por temperatura</button>
+                    </div>
+
+                    <div class="panel" id="riego-manual">
+                        <div class="grid-2">
+                            <button class="btn btn-ok" data-action="riego:on" data-affects="riego:main">Encender riego</button>
+                            <button class="btn btn-ghost" data-action="riego:off" data-affects="riego:main">Apagar riego</button>
+                        </div>
+                    </div>
+
+                    <div class="panel" id="riego-schedule" hidden>
+                        <label class="lbl">Hora ON</label>
+                        <input type="time" id="riego-on">
+                        <label class="lbl">Duración (min)</label>
+                        <input type="number" id="riego-min" min="1" step="1" placeholder="10">
+                    </div>
+
+                    <div class="panel" id="riego-temp" hidden>
+                        <div class="gauge">
+                            <svg viewBox="0 0 120 120" class="gauge-svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="gaugeGrad3" x1="0" x2="1">
+                    <stop offset="0%" stop-color="#66d0c1"/>
+                    <stop offset="100%" stop-color="#1f7c63"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="60" cy="60" r="52" class="gauge-bg"></circle>
+                <circle cx="60" cy="60" r="52" class="gauge-fg" id="gauge-riego" stroke="url(#gaugeGrad3)"></circle>
+              </svg>
+                            <div class="gauge-val"><span id="riego-temp-sim">—</span></div>
+                        </div>
+                        <div class="grid-2">
+                            <div><label class="lbl">Umbral (°C)</label><input type="number" id="riego-th" min="10" max="60" step="0.5" placeholder="32"></div>
+                            <div><label class="lbl">Histeresis (°C)</label><input type="number" id="riego-hys" min="0" max="10" step="0.5" placeholder="2"></div>
+                        </div>
+                        <button class="btn btn-outline" id="btn-sim-riego-temp">+1 °C</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Registro de acciones -->
+        <section class="card timeline" data-animate>
+            <header class="card-head">
+                <div class="title"><span class="badge">Log</span>
+                    <h2>Acciones</h2>
+                </div>
+                <button class="btn btn-ghost small" id="clearLog">Limpiar</button>
+            </header>
+            <ul id="logList" class="tl"></ul>
+        </section>
+
+        <!-- Ajustes de simulación -->
+        <section class="sheet" id="sheetSettings" aria-hidden="true">
+            <div class="sheet-handle" id="closeSettings" aria-label="Cerrar ajustes"></div>
+            <h3>Ajustes de simulación</h3>
+            <div class="form">
+                <div class="row"><label>Temp. base galpón (°C)</label><input type="range" id="sim-base-galpon" min="20" max="35" step="0.1" value="27"></div>
+                <div class="row"><label>Temp. base riego (°C)</label><input type="range" id="sim-base-riego" min="20" max="38" step="0.1" value="28"></div>
+                <div class="row"><label>Variación (suavidad)</label><input type="range" id="sim-variation" min="0" max="10" step="1" value="2"></div>
+                <div class="row"><label>Velocidad</label><input type="range" id="sim-speed" min="1" max="10" step="1" value="5"></div>
+            </div>
+        </section>
+
+        <!-- Overlay de acción -->
+        <div class="action-overlay" id="actionOverlay" aria-hidden="true">
+            <div class="action-anim">
+                <div class="pulse"></div>
+                <div class="pulse"></div>
+                <div class="pulse"></div>
+            </div>
+            <div class="action-text"><strong id="actionTitle">Ejecutando…</strong><span id="actionSub">Simulación en curso</span></div>
+        </div>
+
+        <!-- Toast -->
+        <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+</body>
+
+</html>

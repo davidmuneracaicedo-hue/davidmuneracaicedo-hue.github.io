@@ -1,0 +1,467 @@
+<!-- login.html (diseño premium anterior · CSS integrado · JS externo en login.js) -->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#1f7c63" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>AgroLink · Iniciar sesión</title>
+
+    <!-- Fuente -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Forzar “logout” al cargar para que SIEMPRE muestre login -->
+    <script>
+        try {
+            localStorage.removeItem("agro:token");
+            localStorage.removeItem("agro:user");
+            // Nota: si quieres conservar el correo recordado, comenta la línea siguiente
+            localStorage.removeItem("agro:remember");
+        } catch (e) {}
+    </script>
+
+    <!-- JS externo (te lo doy aparte) -->
+    <script src="login.js" defer></script>
+
+    <!-- ===== CSS integrado (diseño premium) ===== -->
+    <style>
+         :root {
+            --ink: #0e1a16;
+            --muted: #5f746c;
+            --bg: #eef4f2;
+            --pri: #1f7c63;
+            --pri-700: #175f4c;
+            --acc: #63c9ba;
+            --border: #0e1a1615;
+            --glass: #ffffffcc;
+            --glass-strong: #ffffffe6;
+            --shadow-1: 0 12px 32px #0e1a160f, 0 2px 8px #0e1a160d;
+            --shadow-2: 0 20px 44px #0e1a1620, 0 6px 18px #0e1a1614;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+            --safe-top: env(safe-area-inset-top);
+            --safe-bottom: env(safe-area-inset-bottom);
+        }
+        
+        * {
+            box-sizing: border-box
+        }
+        
+        html,
+        body {
+            margin: 0;
+            padding: 0
+        }
+        
+        body {
+            font-family: 'Montserrat', system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+            background: var(--bg);
+            color: var(--ink);
+            min-height: 100dvh;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+        /* Fondo con orbes */
+        
+        .bg {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden
+        }
+        
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(48px);
+            opacity: .65;
+            mix-blend-mode: multiply;
+            animation: float 18s ease-in-out infinite alternate
+        }
+        
+        .orb-a {
+            width: 560px;
+            height: 560px;
+            left: -140px;
+            top: -140px;
+            background: radial-gradient(closest-side, #bdf1e7, #88dfd1 60%, transparent)
+        }
+        
+        .orb-b {
+            width: 520px;
+            height: 520px;
+            right: -160px;
+            bottom: -120px;
+            background: radial-gradient(closest-side, #b2e7cd, #84d7b5 60%, transparent);
+            animation-duration: 22s
+        }
+        
+        @keyframes float {
+            to {
+                transform: translate3d(0, -18px, 0) scale(1.03)
+            }
+        }
+        /* Contenedor tipo iPhone */
+        
+        .auth-device {
+            width: min(430px, 100vw);
+            background: linear-gradient(180deg, #f7fbfa, #f0f6f4);
+            border: 1px solid #ffffff80;
+            box-shadow: 0 24px 60px rgba(14, 26, 22, .14);
+            border-radius: 24px;
+            padding: 12px 14px calc(14px + var(--safe-bottom));
+        }
+        
+        .auth-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding-top: calc(8px + var(--safe-top))
+        }
+        
+        .auth-logo {
+            height: 56px;
+            width: auto;
+            border-radius: 12px;
+            object-fit: cover;
+            box-shadow: var(--shadow-1)
+        }
+        
+        .auth-title {
+            margin: 2px 0 0;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: .2px
+        }
+        
+        .auth-subtitle {
+            margin: 0;
+            color: var(--muted);
+            font-weight: 600
+        }
+        
+        .auth-alert {
+            margin: 12px 0 0;
+            border: 1px solid #f3c9c9;
+            background: #fff6f6;
+            color: #8a2e2e;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            box-shadow: 0 6px 16px rgba(138, 46, 46, .08);
+        }
+        
+        .auth-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 14px;
+            margin: 14px 0 8px;
+            box-shadow: var(--shadow-1)
+        }
+        
+        .field {
+            margin: 8px 0 10px
+        }
+        
+        .lbl {
+            display: block;
+            font-size: 12px;
+            color: var(--muted);
+            margin: 4px 0 6px
+        }
+        
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            font-size: 15px;
+            outline: none;
+            background: #fff;
+            transition: border-color .2s, box-shadow .2s;
+        }
+        
+        input:focus {
+            border-color: var(--pri);
+            box-shadow: 0 0 0 3px #1f7c631a
+        }
+        
+        .pwd-wrap {
+            position: relative
+        }
+        
+        .icon-btn {
+            position: absolute;
+            right: 8px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 6px 8px;
+            border-radius: 10px;
+            color: var(--muted);
+        }
+        
+        .icon-btn:active {
+            transform: translateY(-50%) scale(.98)
+        }
+        
+        .field.inline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px
+        }
+        
+        .chk {
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+        
+        .chk input {
+            accent-color: var(--pri)
+        }
+        
+        .link {
+            color: var(--pri);
+            text-decoration: none;
+            font-weight: 700
+        }
+        
+        .link:hover {
+            text-decoration: underline
+        }
+        
+        .btn {
+            position: relative;
+            width: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border: none;
+            border-radius: 14px;
+            padding: 14px;
+            font-weight: 800;
+            letter-spacing: .2px;
+            cursor: pointer;
+            color: #fff;
+            background: linear-gradient(180deg, var(--pri), var(--pri-700));
+            box-shadow: 0 12px 22px #1f7c631f, inset 0 -2px 0 #00000014;
+            transition: transform .05s, filter .2s;
+        }
+        
+        .btn:active {
+            transform: translateY(1px)
+        }
+        
+        .btn-text {
+            pointer-events: none
+        }
+        
+        .btn-spinner {
+            position: absolute;
+            right: 14px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 3px solid #fff;
+            border-top-color: transparent;
+            opacity: 0;
+            transform: scale(.8);
+            transition: opacity .2s, transform .2s;
+        }
+        
+        .btn.loading .btn-spinner {
+            opacity: 1;
+            animation: spin .9s linear infinite;
+            transform: scale(1)
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+        
+        .btn-ghost {
+            width: auto;
+            padding: 10px 12px;
+            background: #fff;
+            color: var(--pri);
+            border: 1px solid var(--pri);
+            box-shadow: none;
+        }
+        
+        .small {
+            font-size: 13px;
+            border-radius: 12px
+        }
+        
+        .auth-note {
+            margin: 10px 0 0;
+            color: var(--muted);
+            font-size: 12px;
+            text-align: center
+        }
+        
+        .auth-footer {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            margin-top: 6px
+        }
+        
+        .copy {
+            font-size: 12px;
+            color: var(--muted)
+        }
+        /* Modal <dialog> */
+        
+        .dlg::backdrop {
+            background: rgba(0, 0, 0, .35)
+        }
+        
+        .dlg-card {
+            min-width: min(360px, 80vw);
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: #fff;
+            padding: 16px;
+            box-shadow: 0 20px 44px rgba(0, 0, 0, .2)
+        }
+        
+        .dlg-card h3 {
+            margin: 0 0 6px
+        }
+        
+        .dlg-card p {
+            margin: 0 0 12px;
+            color: var(--muted)
+        }
+        /* Anim de aparición */
+        
+        [data-animate] {
+            opacity: 0;
+            transform: translateY(10px) scale(.99)
+        }
+        
+        [data-animate].vis {
+            opacity: 1;
+            transform: none;
+            transition: opacity .5s, transform .5s
+        }
+        
+        @media (prefers-reduced-motion:reduce) {
+            .orb,
+            [data-animate] {
+                animation: none
+            }
+            [data-animate] {
+                opacity: 1;
+                transform: none
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Fondo decorativo -->
+    <div class="bg" aria-hidden="true">
+        <div class="orb orb-a"></div>
+        <div class="orb orb-b"></div>
+    </div>
+
+    <!-- Contenedor móvil -->
+    <main class="auth-device" data-animate>
+        <header class="auth-header">
+            <img src="logo.png" alt="AgroLink" class="auth-logo" />
+            <h1 class="auth-title">AgroLink</h1>
+            <p class="auth-subtitle">Gestión inteligente de tu granja</p>
+        </header>
+
+        <!-- Alertas -->
+        <div id="authAlert" class="auth-alert" role="alert" aria-live="polite" hidden></div>
+
+        <!-- Formulario -->
+        <form id="authForm" class="auth-card" autocomplete="on" novalidate>
+            <div class="field">
+                <label for="email" class="lbl">Correo electrónico</label>
+                <input id="email" name="email" type="email" inputmode="email" placeholder="tucorreo@dominio.com" required />
+            </div>
+
+            <div class="field">
+                <label for="password" class="lbl">Contraseña</label>
+                <div class="pwd-wrap">
+                    <input id="password" name="password" type="password" placeholder="••••••••" minlength="6" required />
+                    <button type="button" id="togglePwd" class="icon-btn" aria-label="Mostrar u ocultar contraseña">👁️</button>
+                </div>
+            </div>
+
+            <div class="field inline">
+                <label class="chk">
+          <input id="remember" type="checkbox" /> <span>Recordarme</span>
+        </label>
+                <a href="#" class="link" id="fakeForgot">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button id="btnLogin" type="submit" class="btn">
+        <span class="btn-text">Iniciar sesión</span>
+        <span class="btn-spinner" aria-hidden="true"></span>
+      </button>
+
+            <p class="auth-note">Al continuar aceptas los <a href="#" class="link">términos</a> y la <a href="#" class="link">política</a>.</p>
+        </form>
+
+        <footer class="auth-footer">
+            <button id="demoBtn" class="btn-ghost small" type="button">Entrar con demo</button>
+            <p class="copy">© <span id="year"></span> AgroLink</p>
+        </footer>
+    </main>
+
+    <!-- Modal simple -->
+    <dialog id="forgotDlg" class="dlg">
+        <div class="dlg-card">
+            <h3>Recuperar acceso</h3>
+            <p>Esto es una simulación. Usa cualquier correo y una contraseña de 6+ caracteres para entrar.</p>
+            <button class="btn" id="closeDlg" type="button">Entendido</button>
+        </div>
+    </dialog>
+
+    <!-- Nota: login.js hará:
+       - Validación y feedback visual
+       - Spinner en el botón (1.2s) para sensación premium
+       - Guarda token (localStorage 'agro:token') y redirige a index.html
+       - “Entrar con demo” rellena y envía
+       - Mostrar/ocultar contraseña
+       - Modal de “Olvidé mi contraseña” -->
+
+    <!-- Aparición con scroll -->
+    <script>
+        (function() {
+            var io = new IntersectionObserver(function(es) {
+                es.forEach(function(e) {
+                    if (e.isIntersecting) e.target.classList.add('vis');
+                });
+            }, {
+                threshold: .12
+            });
+            document.querySelectorAll('[data-animate]').forEach(function(el) {
+                io.observe(el);
+            });
+            var y = document.getElementById('year');
+            if (y) y.textContent = new Date().getFullYear();
+        })();
+    </script>
+</body>
+
+</html>
